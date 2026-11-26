@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DXF a G-code</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <h1>DXF → G-code <small>corte por hilo, 2 ejes</small></h1>
+    <p class="lead">Empieza en la X mínima y recorre todas las cadenas. Todo se procesa en tu navegador: el archivo no se sube a ningún servidor.</p>
+
+    <label id="drop" class="drop" for="file">
+      <input id="file" type="file" accept=".dxf">
+      <span><strong>Sube tu archivo DXF</strong> o arrástralo aquí</span>
+      <span id="fileName" class="file-name"></span>
+    </label>
+
+    <p id="status" class="status" hidden></p>
+
+    <section id="params" hidden>
+      <label class="field wide">
+        <span>Nombre del archivo</span>
+        <input id="outName" type="text">
+      </label>
+      <div class="field wide">
+        <label for="profile">Formato de salida</label>
+        <select id="profile">
+          <option value="ddcs" selected>DDCS V4.1: pausa en ms, sin comentarios, M5 + M30 al final</option>
+          <option value="original">Original (idéntico a app.py)</option>
+        </select>
+      </div>
+      <h2>Parámetros</h2>
+      <div class="grid">
+        <div class="field">
+          <label for="feed">Velocidad (mm/min)</label>
+          <input id="feed" type="number" min="10" max="5000" step="1" value="100">
+        </div>
+        <div class="field">
+          <label for="pause">Pausa por mm (ms)</label>
+          <input id="pause" type="number" min="0" max="5000" step="1" value="5">
+        </div>
+        <div class="field">
+          <label for="tol">Tolerancia unión (mm)</label>
+          <input id="tol" type="number" min="0.001" max="1" step="0.001" value="0.010">
+        </div>
+      </div>
+      <button id="generate" class="primary">Generar y previsualizar G-code</button>
+    </section>
+
+    <section id="results" hidden>
+      <div class="row">
+        <h2>Vista previa</h2>
+        <button id="fit" class="ghost">Encuadrar</button>
+      </div>
+      <canvas id="canvas" aria-label="Vista previa del recorrido"></canvas>
+      <p class="legend">
+        <span class="sw cut"></span>Corte
+        <span class="sw link"></span>Enlace entre cadenas
+        <span class="sw start"></span>Inicio
+        <span class="sw end"></span>Final
+        <span class="hint">Rueda: zoom · arrastrar: mover · doble clic: encuadrar</span>
+      </p>
+      <p id="stats" class="muted"></p>
+
+      <h2>Tiempo estimado</h2>
+      <p id="time" class="time"></p>
+
+      <div class="row">
+        <h2>G-code</h2>
+        <button id="download" class="primary">Descargar G-code</button>
+      </div>
+      <textarea id="gcode" readonly spellcheck="false"></textarea>
+    </section>
+  </main>
+
+  <script src="js/dxf.js"></script>
+  <script src="js/gcode.js"></script>
+  <script src="js/preview.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

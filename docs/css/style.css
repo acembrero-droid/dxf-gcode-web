@@ -1,0 +1,108 @@
+:root {
+  --bg: #f7f7f5;
+  --panel: #ffffff;
+  --text: #1d1d1b;
+  --muted: #6b6b66;
+  --border: #dcdcd6;
+  --accent: #2f5fd0;
+  --accent-text: #ffffff;
+  --canvas-bg: #ffffff;
+  --grid: #ececE7;
+  --cut: #2f5fd0;
+  --link: #d9822b;
+  --start: #2e9b52;
+  --end: #cf3b3b;
+  --ok-bg: #e8f5ec; --ok-text: #1f6b39;
+  --warn-bg: #fdf3e3; --warn-text: #8a5310;
+  --err-bg: #fbe9e9; --err-text: #9b2525;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161615;
+    --panel: #1f1f1d;
+    --text: #ececE8;
+    --muted: #9a9a93;
+    --border: #353532;
+    --accent: #6d93ff;
+    --accent-text: #0f0f0e;
+    --canvas-bg: #1b1b1a;
+    --grid: #2a2a28;
+    --cut: #7aa0ff;
+    --link: #f0a252;
+    --start: #4fc477;
+    --end: #ff6b6b;
+    --ok-bg: #18301f; --ok-text: #8fdca8;
+    --warn-bg: #33270f; --warn-text: #f3c77d;
+    --err-bg: #3a1a1a; --err-text: #ff9e9e;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+main { max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 1.6rem; margin: 0 0 4px; }
+h1 small { font-size: .9rem; font-weight: 400; color: var(--muted); margin-left: 6px; }
+h2 { font-size: 1.1rem; margin: 24px 0 10px; }
+.lead, .muted { color: var(--muted); }
+.lead { margin-top: 0; }
+
+.drop {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 28px 16px; border: 2px dashed var(--border); border-radius: 10px;
+  background: var(--panel); cursor: pointer; text-align: center;
+}
+.drop.over { border-color: var(--accent); }
+.drop input { display: none; }
+.file-name { color: var(--muted); font-size: .9rem; }
+
+.status { padding: 10px 12px; border-radius: 8px; margin: 14px 0 0; }
+.status.ok { background: var(--ok-bg); color: var(--ok-text); }
+.status.warn { background: var(--warn-bg); color: var(--warn-text); }
+.status.error { background: var(--err-bg); color: var(--err-text); }
+
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field.wide { margin-top: 20px; }
+.field span, .field label { font-size: .9rem; color: var(--muted); }
+input[type=text], input[type=number], select {
+  font: inherit; color: var(--text); background: var(--panel);
+  border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; width: 100%;
+}
+button {
+  font: inherit; border-radius: 6px; padding: 9px 16px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--panel); color: var(--text);
+}
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); font-weight: 600; }
+button.ghost { padding: 5px 12px; font-size: .9rem; }
+#generate { margin-top: 16px; }
+
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.row h2 { margin-bottom: 10px; }
+
+canvas {
+  display: block; width: 100%; height: 560px; max-height: 70vh;
+  border: 1px solid var(--border); border-radius: 8px; background: var(--canvas-bg);
+  touch-action: none; cursor: grab;
+}
+canvas:active { cursor: grabbing; }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: .9rem; margin: 8px 0 0; }
+.sw { display: inline-block; width: 18px; height: 0; border-top: 3px solid; margin-right: -8px; vertical-align: middle; }
+.sw.cut { border-color: var(--cut); }
+.sw.link { border-color: var(--link); border-top-style: dashed; }
+.sw.start, .sw.end { width: 10px; height: 10px; border: 0; border-radius: 50%; }
+.sw.start { background: var(--start); }
+.sw.end { background: var(--end); }
+.hint { color: var(--muted); margin-left: auto; }
+
+.time { font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; margin: 0; }
+textarea {
+  width: 100%; height: 300px; font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--text); background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 10px;
+}
