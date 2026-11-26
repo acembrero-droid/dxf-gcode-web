@@ -58,7 +58,14 @@ h2 { font-size: 1.1rem; margin: 24px 0 10px; }
   background: var(--panel); cursor: pointer; text-align: center;
 }
 .drop.over { border-color: var(--accent); }
-.drop input { display: none; }
+/* Oculto visualmente pero activo (display:none falla en algunos navegadores móviles) */
+.drop input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.drop { position: relative; }
+.drop:focus-within { border-color: var(--accent); }
+.pick {
+  display: inline-block; padding: 10px 20px; border-radius: 6px;
+  background: var(--accent); color: var(--accent-text); font-weight: 600;
+}
 .file-name { color: var(--muted); font-size: .9rem; }
 
 .status { padding: 10px 12px; border-radius: 8px; margin: 14px 0 0; }
