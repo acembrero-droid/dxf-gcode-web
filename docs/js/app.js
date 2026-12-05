@@ -75,8 +75,16 @@
     $('stats').textContent =
       `${s.chains} cadenas · ${s.segments} segmentos · corte ${s.cutLength.toFixed(1)} mm · ` +
       `${s.linkMoves} enlaces (${s.linkLength.toFixed(1)} mm) · ${res.gcode.length} líneas`;
+    const b = s.bbox;
+    const f2 = (v) => v.toFixed(2);
+    $('dims').textContent =
+      `${f2(b.x1 - b.x0)} × ${f2(b.y1 - b.y0)} mm (X ${f2(b.x0)} → ${f2(b.x1)} · Y ${f2(b.y0)} → ${f2(b.y1)})`;
     preview.set(res);
   }
+
+  preview.onCursor((p) => {
+    $('cursor').textContent = p ? `Cursor: X ${p[0].toFixed(2)} · Y ${p[1].toFixed(2)}` : '';
+  });
 
   function download() {
     const name = $('outName').value.trim() || 'salida.gcode';

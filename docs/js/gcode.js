@@ -192,8 +192,29 @@
       }
     };
 
+    // Caja envolvente exacta de la geometría cortada (sin los enlaces)
+    const bb = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+    const grow = (p) => {
+      if (p[0] < bb.x0) bb.x0 = p[0];
+      if (p[1] < bb.y0) bb.y0 = p[1];
+      if (p[0] > bb.x1) bb.x1 = p[0];
+      if (p[1] > bb.y1) bb.y1 = p[1];
+    };
+    const mod360 = (a) => ((a % 360) + 360) % 360;
+    const growSeg = (s) => {
+      grow(s.start);
+      grow(s.end);
+      if (s.type !== 'arc') return;
+      for (const k of [0, 90, 180, 270]) {
+        const inside = s.sweep > 0 ? mod360(k - s.a0) <= s.sweep : mod360(s.a0 - k) <= -s.sweep;
+        if (inside) grow(polar(s.center, s.radius, k));
+      }
+    };
+    stats.bbox = bb;
+
     for (const seq of plan) {
       for (const s of seq) {
+        growSeg(s);
         if (!current || dist(current, s.start) > 1e-6) moveTo(s.start, true);
         if (!stats.start) stats.start = s.start;
         if (s.type === 'line') {

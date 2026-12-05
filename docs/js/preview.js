@@ -11,6 +11,7 @@
     let data = null; // { preview, stats }
     let view = { s: 1, tx: 0, ty: 0 };
     let bbox = null;
+    let onCursor = null; // callback con la coordenada (mm) bajo el cursor
 
     function css(name) {
       return getComputedStyle(canvas).getPropertyValue(name).trim();
@@ -115,12 +116,19 @@
       canvas.setPointerCapture(e.pointerId);
     });
     canvas.addEventListener('pointermove', (e) => {
+      if (onCursor) {
+        const dpr = window.devicePixelRatio || 1;
+        const r = canvas.getBoundingClientRect();
+        const mx = (e.clientX - r.left) * dpr, my = (e.clientY - r.top) * dpr;
+        onCursor([(mx - view.tx) / view.s, (view.ty - my) / view.s]);
+      }
       if (!drag) return;
       const dpr = window.devicePixelRatio || 1;
       view.tx = drag.tx + (e.clientX - drag.x) * dpr;
       view.ty = drag.ty + (e.clientY - drag.y) * dpr;
       draw();
     });
+    canvas.addEventListener('pointerleave', () => onCursor && onCursor(null));
     canvas.addEventListener('pointerup', () => (drag = null));
     canvas.addEventListener('pointercancel', () => (drag = null));
     canvas.addEventListener('dblclick', fit);
@@ -142,6 +150,7 @@
     return {
       set(d) { data = d; bbox = d ? computeBBox() : null; resize(); fit(); },
       fit,
+      onCursor(fn) { onCursor = fn; },
     };
   }
 

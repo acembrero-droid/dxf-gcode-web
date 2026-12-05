@@ -108,6 +108,8 @@ canvas:active { cursor: grabbing; }
 .sw.end { background: var(--end); }
 .hint { color: var(--muted); margin-left: auto; }
 
+.dims { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin: 10px 0 0; font-variant-numeric: tabular-nums; }
+.note { font-size: .85rem; margin: 4px 0 0; }
 .time { font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; margin: 0; }
 textarea {
   width: 100%; height: 300px; font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
